@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #28a745; text-align: center; margin-bottom: 30px; }
+        .btn { background: #28a745; color: white; padding: 8px 16px; border: none; border-radius: 5px; cursor: pointer; font-size: 12px; text-decoration: none; display: inline-block; margin: 2px; }
+        .btn:hover { background: #1e7e34; }
+        .btn-secondary { background: #6c757d; }
+        .btn-secondary:hover { background: #545b62; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #f8f9fa; font-weight: bold; }
+        .status-pending { color: #ffc107; font-weight: bold; }
+        .status-approved { color: #28a745; font-weight: bold; }
+        .status-rejected { color: #dc3545; font-weight: bold; }
+        .actions { text-align: center; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><%= title %></h1>
+        
+        <div class="actions">
+            <a href="/employee/dashboard" class="btn btn-secondary">Back to Dashboard</a>
+            <a href="/employee/leave" class="btn">Apply for Leave</a>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Application ID</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Duration</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Applied Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (leaveApplications.length > 0) { %>
+                    <% leaveApplications.forEach(application => { %>
+                        <tr>
+                            <td><%= application._id.toString().slice(-8) %></td>
+                            <td><%= application.startDate.toLocaleDateString() %></td>
+                            <td><%= application.endDate.toLocaleDateString() %></td>
+                            <td><%= Math.ceil((application.endDate - application.startDate) / (1000 * 60 * 60 * 24)) + 1 %> days</td>
+                            <td><%= application.reason.length > 50 ? application.reason.substring(0, 50) + '...' : application.reason %></td>
+                            <td>
+                                <span class="status-<%= application.status %>">
+                                    <%= application.status.charAt(0).toUpperCase() + application.status.slice(1) %>
+                                </span>
+                            </td>
+                            <td><%= application.appliedDate.toLocaleDateString() %></td>
+                        </tr>
+                    <% }); %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="7" style="text-align: center; color: #666;">No leave applications found</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #17a2b8; text-align: center; margin-bottom: 30px; }
+        .api-section { background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #17a2b8; }
+        .api-section h3 { margin-top: 0; color: #17a2b8; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; }
+        input[type="text"] { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+        .btn { background: #17a2b8; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 14px; margin-right: 10px; }
+        .btn:hover { background: #138496; }
+        .btn-secondary { background: #6c757d; }
+        .btn-secondary:hover { background: #545b62; }
+        .result { background: #d1ecf1; padding: 15px; border-radius: 5px; margin-top: 15px; }
+        .error { background: #f8d7da; color: #721c24; }
+        .success { background: #d4edda; color: #155724; }
+        .weather-info, .quote-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .info-item { background: white; padding: 10px; border-radius: 5px; }
+        .info-label { font-weight: bold; color: #555; }
+        .info-value { color: #333; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><%= title %></h1>
+        
+        <div class="api-section">
+            <h3>Weather API Integration</h3>
+            <form method="POST" action="/api/weather">
+                <div class="form-group">
+                    <label for="city">City Name:</label>
+                    <input type="text" id="city" name="city" placeholder="Enter city name (e.g., London, New York)" required>
+                </div>
+                <button type="submit" class="btn">Get Weather</button>
+            </form>
+            
+            <% if (weatherData) { %>
+                <div class="result success">
+                    <h4>Weather Information for <%= weatherData.city %></h4>
+                    <div class="weather-info">
+                        <div class="info-item">
+                            <div class="info-label">Temperature</div>
+                            <div class="info-value"><%= weatherData.temperature %>°C</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Description</div>
+                            <div class="info-value"><%= weatherData.description %></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Humidity</div>
+                            <div class="info-value"><%= weatherData.humidity %>%</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Wind Speed</div>
+                            <div class="info-value"><%= weatherData.windSpeed %> m/s</div>
+                        </div>
+                    </div>
+                </div>
+            <% } %>
+        </div>
+        
+        <div class="api-section">
+            <h3>Random Quote API Integration</h3>
+            <form method="POST" action="/api/quote">
+                <button type="submit" class="btn">Get Random Quote</button>
+            </form>
+            
+            <% if (quoteData) { %>
+                <div class="result success">
+                    <h4>Inspirational Quote</h4>
+                    <div class="quote-info">
+                        <div class="info-item" style="grid-column: 1 / -1;">
+                            <div class="info-label">Quote</div>
+                            <div class="info-value" style="font-style: italic; font-size: 16px;">"<%= quoteData.quote %>"</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Author</div>
+                            <div class="info-value"><%= quoteData.author %></div>
+                        </div>
+                    </div>
+                </div>
+            <% } %>
+        </div>
+        
+        <% if (error) { %>
+            <div class="result error">
+                <strong>Note:</strong> <%= error %>
+            </div>
+        <% } %>
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="/" class="btn btn-secondary">Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

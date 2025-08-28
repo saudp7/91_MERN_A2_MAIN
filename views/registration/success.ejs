@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #28a745; text-align: center; margin-bottom: 30px; }
+        .success-message { background: #d4edda; color: #155724; padding: 15px; border-radius: 5px; margin-bottom: 30px; text-align: center; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #f8f9fa; font-weight: bold; }
+        .image-container { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+        .image-item { text-align: center; }
+        .image-item img { max-width: 100px; max-height: 100px; border-radius: 5px; border: 2px solid #ddd; }
+        .download-btn { background: #17a2b8; color: white; padding: 5px 10px; text-decoration: none; border-radius: 3px; font-size: 12px; margin-top: 5px; display: inline-block; }
+        .download-btn:hover { background: #138496; }
+        .btn { background: #007bff; color: white; padding: 12px 30px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; text-decoration: none; display: inline-block; }
+        .btn:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><%= title %></h1>
+        
+        <div class="success-message">
+            <strong>Registration completed successfully!</strong>
+        </div>
+        
+        <table>
+            <tr>
+                <th>Field</th>
+                <th>Value</th>
+            </tr>
+            <tr>
+                <td><strong>Username</strong></td>
+                <td><%= data.username %></td>
+            </tr>
+            <tr>
+                <td><strong>Email</strong></td>
+                <td><%= data.email %></td>
+            </tr>
+            <tr>
+                <td><strong>Gender</strong></td>
+                <td><%= data.gender %></td>
+            </tr>
+            <tr>
+                <td><strong>Hobbies</strong></td>
+                <td><%= data.hobbies.join(', ') %></td>
+            </tr>
+            <tr>
+                <td><strong>Profile Picture</strong></td>
+                <td>
+                    <% if (data.profilePic) { %>
+                        <div class="image-container">
+                            <div class="image-item">
+                                <img src="/uploads/<%= data.profilePic %>" alt="Profile Picture">
+                                <br>
+                                <a href="/registration/download/<%= data.profilePic %>" class="download-btn">Download</a>
+                            </div>
+                        </div>
+                    <% } else { %>
+                        No profile picture uploaded
+                    <% } %>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Other Pictures</strong></td>
+                <td>
+                    <% if (data.otherPics && data.otherPics.length > 0) { %>
+                        <div class="image-container">
+                            <% data.otherPics.forEach(pic => { %>
+                                <div class="image-item">
+                                    <img src="/uploads/<%= pic %>" alt="Other Picture">
+                                    <br>
+                                    <a href="/registration/download/<%= pic %>" class="download-btn">Download</a>
+                                </div>
+                            <% }); %>
+                        </div>
+                    <% } else { %>
+                        No other pictures uploaded
+                    <% } %>
+                </td>
+            </tr>
+        </table>
+        
+        <div style="text-align: center;">
+            <a href="/registration" class="btn">Register Another User</a>
+            <a href="/" class="btn" style="background: #6c757d; margin-left: 10px;">Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

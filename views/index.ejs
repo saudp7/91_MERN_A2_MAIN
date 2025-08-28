@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+        background: #f5f5f5;
+      }
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        color: #333;
+        text-align: center;
+        margin-bottom: 30px;
+      }
+      .app-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+      }
+      .app-card {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 8px;
+        border-left: 4px solid #007bff;
+      }
+      .app-card h3 {
+        margin-top: 0;
+        color: #007bff;
+      }
+      .app-card p {
+        color: #666;
+        margin-bottom: 15px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 10px 20px;
+        background: #007bff;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        transition: background 0.3s;
+      }
+      .btn:hover {
+        background: #0056b3;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1><%= title %></h1>
+      <div class="app-grid">
+        <div class="app-card">
+          <h3>1. User Registration Form</h3>
+          <p>
+            Complete registration form with file uploads, validations, and data
+            display
+          </p>
+          <a href="/registration" class="btn">Go to Registration</a>
+        </div>
+
+        <div class="app-card">
+          <h3>2. File Session Login</h3>
+          <p>Express login application with file-based session store</p>
+          <a href="/file-session" class="btn">Go to File Session</a>
+        </div>
+
+        <div class="app-card">
+          <h3>3. Redis Session Login</h3>
+          <p>Express login application with Redis session store</p>
+          <a href="/redis-session" class="btn">Go to Redis Session</a>
+        </div>
+
+        <div class="app-card">
+          <h3>4. Admin ERP Panel</h3>
+          <p>
+            Admin panel with CRUD operations, salary calculation, and email
+            notifications
+          </p>
+          <a href="/admin" class="btn">Go to Admin Panel</a>
+        </div>
+
+        <div class="app-card">
+          <h3>5. Employee Site (JWT)</h3>
+          <p>
+            Employee portal with JWT authentication, profile, and leave
+            applications
+          </p>
+          <a href="/employee" class="btn">Go to Employee Site</a>
+        </div>
+
+        <div class="app-card">
+          <h3>6. API Integration</h3>
+          <p>Utility application with free API integration</p>
+          <a href="/api" class="btn">Go to API Utility</a>
+        </div>
+
+        <div class="app-card">
+          <h3>7. Shopping Cart</h3>
+          <p>Complete shopping cart with admin and user interfaces</p>
+          <a href="/shop" class="btn">Go to Shopping Cart</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
